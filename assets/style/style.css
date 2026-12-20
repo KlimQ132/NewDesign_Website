@@ -46,12 +46,12 @@ body{
 }
 
 .navigation{
-    position: absolute;
+    position: fixed;
     width: 100%;
     left: 0;
     top: 0;
     z-index: 10;
-    background-color: rgba(255, 255, 255, 0.7);
+    background-color: rgba(255, 255, 255, 0.8);
 }
 
 .nav-container{
@@ -149,6 +149,7 @@ body{
 
 .slide-content h1{
     font-family: IBM-Plex-Serif, serif;
+    font-weight: 400;
     font-size: 68px;
     margin: 0 auto 24px auto;
     color: #FFFFFF;
@@ -177,7 +178,7 @@ body{
     margin: 0 auto;
     padding: 12px 32px;
     color: #FFFFFF;
-    border: 1px solid rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.8);
     border-radius: 24px;
     text-shadow: 0 1px 8px rgba(0, 0, 0, 0.3);
     letter-spacing: 1px;
@@ -207,7 +208,7 @@ body{
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background-color: rgba(255, 255, 255, 0.7);
+    background-color: rgba(255, 255, 255, 0.8);
     cursor: pointer;
     transition: all 0.3s ease;
 }
@@ -225,7 +226,8 @@ body{
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    padding: 64px 0;
+    padding: 96px 0;
+    background-color: #f2e9e4;
 }
 
 .values-top{
@@ -249,7 +251,7 @@ body{
 
 .values-bottom{
     font-family: Lexend, sans-serif;
-    font-weight: 600;
+    font-weight: 400;
     font-size: 16px;
     margin: 0 auto 72px auto;
     color: #161313;
@@ -268,4 +270,53 @@ body{
 
 .values-cta:hover{
     text-decoration: underline;
+}
+
+
+
+.item-showcase{
+    height: 90vh;
+    min-height: 800px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.item-showcase h1{
+    font-family: IBM-Plex-Serif, serif;
+    font-weight: 400;
+    font-size: 68px;
+    margin: 0 auto 8px auto;
+    color: #FFFFFF;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.3);
+    letter-spacing: 2px;
+}
+
+.item-showcase span{
+    font-family: Lexend, sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    margin: 0 auto 40px auto;
+    color: #FFFFFF;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.3);
+    letter-spacing: 2px;
+}
+
+.item-showcase p{
+    text-align: center;
+    font-family: Lexend, sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    margin: 0 auto 16px auto;
+    color: #FFFFFF;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.3);
+    letter-spacing: 1px;
+    line-height: 1.6;
+    max-width: 800px;
+}
+
+.item-showcase .cta-button{
+    margin: 80px auto 0 auto;
 }
