@@ -349,15 +349,20 @@ body{
 }
 
 .item-showcase-separate .item-showcase-description{
-    padding: 40px 96px;
-    box-sizing: border-box;
     width: 50%;
+    padding: 64px clamp(24px, 6vw, 96px);
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: flex-start;
 }
 
+.item-showcase-separate .showcase-body {
+    width: 100%;
+    max-width: clamp(32ch, 28vw, 62ch);
+    margin-left: clamp(0px, 4vw, 64px);
+}
 
 .item-showcase-separate .item-showcase-description h1{
     font-family: Lexend, serif;
@@ -386,9 +391,9 @@ body{
     font-family: Lexend, sans-serif;
     font-weight: 300;
     font-size: 16px;
-    margin: 0 auto 16px 40px;
+    margin: 0 0 18px 0;
     color: #161313;
-    letter-spacing: 1px;
+    letter-spacing: 0.4px;
     line-height: 1.6;
 }
 
@@ -406,5 +411,6 @@ body{
 }
 
 .item-showcase-description .cta-button-secondary{
-    margin: 0 auto 16px 40px;
+    display: inline-block;
+    margin-top: 8px;
 }
