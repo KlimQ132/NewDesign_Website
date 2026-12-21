@@ -291,7 +291,7 @@ body{
     align-items: center;
 }
 
-.item-showcase h1{
+.item-showcase h2{
     font-family: IBM-Plex-Serif, serif;
     font-weight: 400;
     font-size: 68px;
@@ -482,4 +482,52 @@ body{
     text-shadow: 0 1px 8px rgba(0, 0, 0, 0.3);
     letter-spacing: 1px;
     line-height: 1.2;
+}
+
+
+
+.technology-showcase{
+    height: 80vh;
+    min-height: 800px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.technology-showcase h2{
+    font-family: IBM-Plex-Serif, serif;
+    font-weight: 400;
+    font-size: 68px;
+    margin: 24px auto 32px auto;
+    color: #FFFFFF;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.3);
+    letter-spacing: 2px;
+}
+
+.technology-showcase span{
+    font-family: IBM-Plex-Serif, sans-serif;
+    font-weight: 400;
+    font-size: 24px;
+    color: #FFFFFF;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.3);
+    letter-spacing: 2px;
+}
+
+.technology-showcase p{
+    text-align: center;
+    font-family: Lexend, sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    margin: 0 auto 16px auto;
+    color: #FFFFFF;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.3);
+    letter-spacing: 1px;
+    line-height: 1.6;
+    max-width: 800px;
+}
+
+.technology-showcase .cta-button{
+    margin: 80px auto 0 auto;
 }
