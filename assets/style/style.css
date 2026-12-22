@@ -59,7 +59,7 @@ body{
     left: 0;
     top: 0;
     z-index: 10;
-    background-color: rgba(255, 255, 255, 0.9);
+    background-color: rgba(242, 233, 228, 0.9);
 }
 
 .nav-container{
@@ -482,6 +482,112 @@ body{
     text-shadow: 0 1px 8px rgba(0, 0, 0, 0.3);
     letter-spacing: 1px;
     line-height: 1.2;
+}
+
+
+
+.category-showcase{
+    padding: 48px clamp(20px, 4vw, 64px);
+    box-sizing: border-box;
+    width: 100%;
+    color: #161313;
+}
+
+.category-header{
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+.category-header h3{
+    font-family: IBM-Plex-Serif, serif;
+    font-weight: 400;
+    font-size: 24px;
+    margin: 0 0 24px 0;
+    letter-spacing: 2px;
+}
+
+.category-tabs{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 16px;
+}
+
+.category-tabs .tab{
+    background: none;
+    border: none;
+    font-family: IBM-Plex-Serif, serif;
+    text-decoration: underline;
+    font-weight: 400;
+    font-size: 16px;
+    color: #161313;
+    letter-spacing: 1px;
+    cursor: pointer;
+    padding-bottom: 4px;
+}
+
+.category-tabs .tab:hover{
+    text-decoration: none;
+}
+
+.category-container{
+    display: grid;
+    grid-template-columns: 1.15fr 0.9fr 0.9fr;
+    grid-template-areas: "main description topRight" "main bottomRight bottomRight";
+    gap: 36px 48px;
+    align-items: start;
+}
+
+.category-main{
+    grid-area: main;
+    margin: 0;
+}
+
+.category-description{
+    grid-area: description;
+    max-width: clamp(32ch, 28vw, 62ch);
+}
+
+.category-description p{
+    font-family: Lexend, sans-serif;
+    font-weight: 300;
+    font-size: 16px;
+    margin: 16px 0 18px 0;
+    letter-spacing: 0.4px;
+    line-height: 1.6;
+}
+
+.category-picture-top{
+    grid-area: topRight;
+    margin: 0;
+}
+
+.category-picture-bottom{
+    grid-area: bottomRight;
+    margin: 0;
+    max-width: 620px;
+    justify-self: start;
+}
+
+.category-container img{
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.category-main img{
+    aspect-ratio: 4/5;
+}
+
+.category-picture-top img{
+    aspect-ratio: 4/3;
+}
+
+.category-picture-bottom img{
+    aspect-ratio: 16/9;
 }
 
 
