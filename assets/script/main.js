@@ -51,3 +51,176 @@ document.addEventListener('DOMContentLoaded', () => {
   showSlide(0)
   startTimer()
 })
+
+
+document.addEventListener('DOMContentLoaded', () => {
+  const section = document.querySelector('.category-showcase')
+  if(!section) return
+
+  const categories = {  
+    sofy: {
+      label: 'SOFY',
+      description: 'Lorem ipsum, dolor sit amet consectetur adipisicing elit. Architecto, fugiat. Facere quisquam velit modi veritatis quas eveniet odit totam enim quam? Ex repellat facere explicabo pariatur aspernatur sunt, ipsum ratione? Lorem ipsum dolor, sit amet consectetur adipisicing elit. Velit odio quis ea quos? Ducimus, et laudantium?',
+      ctaText: 'ODKRYJ WSZYSTKIE SOFY',
+      ctaHref: '#sofy',
+      mainPicture: {
+        src: 'https://picsum.photos/id/1018/1920/1080',
+        alt: 'item photo'
+      },
+      topPicture: {
+        src: 'https://picsum.photos/id/1019/1920/1080',
+        alt: 'item photo'
+      },
+      bottomPicture: {
+        src: 'https://picsum.photos/id/1006/1920/1080',
+        alt: 'item photo'
+      },
+    },
+
+    fotele: {
+      label: 'FOTELE',
+      description: 'Lorem ipsum, dolor sit amet consectetur adipisicing elit. Architecto, fugiat. Facere quisquam velit modi veritatis quas eveniet odit totam enim quam? Ex repellat facere explicabo pariatur aspernatur sunt, ipsum ratione? Lorem ipsum dolor, sit amet consectetur adipisicing elit. Velit odio quis ea quos? Ducimus, et laudantium?',
+      ctaText: 'ODKRYJ WSZYSTKIE FOTELE',
+      ctaHref: '#fotele',
+      mainPicture: {
+        src: 'https://picsum.photos/id/1019/1920/1080',
+        alt: 'item photo'
+      },
+      topPicture: {
+        src: 'https://picsum.photos/id/1018/1920/1080',
+        alt: 'item photo'
+      },
+      bottomPicture: {
+        src: 'https://picsum.photos/id/1006/1920/1080',
+        alt: 'item photo'
+      },
+    },
+
+    lozka: {
+      label: 'ŁÓŻKA',
+      description: 'Lorem ipsum, dolor sit amet consectetur adipisicing elit. Architecto, fugiat. Facere quisquam velit modi veritatis quas eveniet odit totam enim quam? Ex repellat facere explicabo pariatur aspernatur sunt, ipsum ratione? Lorem ipsum dolor, sit amet consectetur adipisicing elit. Velit odio quis ea quos? Ducimus, et laudantium?',
+      ctaText: 'ODKRYJ WSZYSTKIE ŁÓŻKA',
+      ctaHref: '#lozka',
+      mainPicture: {
+        src: 'https://picsum.photos/id/1006/1920/1080',
+        alt: 'item photo'
+      },
+      topPicture: {
+        src: 'https://picsum.photos/id/1019/1920/1080',
+        alt: 'item photo'
+      },
+      bottomPicture: {
+        src: 'https://picsum.photos/id/1018/1920/1080',
+        alt: 'item photo'
+      },
+    },
+
+    stoly: {
+      label: 'STOŁY',
+      description: 'Lorem ipsum, dolor sit amet consectetur adipisicing elit. Architecto, fugiat. Facere quisquam velit modi veritatis quas eveniet odit totam enim quam? Ex repellat facere explicabo pariatur aspernatur sunt, ipsum ratione? Lorem ipsum dolor, sit amet consectetur adipisicing elit. Velit odio quis ea quos? Ducimus, et laudantium?',
+      ctaText: 'ODKRYJ WSZYSTKIE STOŁY',
+      ctaHref: '#stoly',
+      mainPicture: {
+        src: 'https://picsum.photos/id/1019/1920/1080',
+        alt: 'item photo'
+      },
+      topPicture: {
+        src: 'https://picsum.photos/id/1006/1920/1080',
+        alt: 'item photo'
+      },
+      bottomPicture: {
+        src: 'https://picsum.photos/id/1018/1920/1080',
+        alt: 'item photo'
+      },
+    },
+
+    stoliki: {
+      label: 'STOLIKI',
+      description: 'Lorem ipsum, dolor sit amet consectetur adipisicing elit. Architecto, fugiat. Facere quisquam velit modi veritatis quas eveniet odit totam enim quam? Ex repellat facere explicabo pariatur aspernatur sunt, ipsum ratione? Lorem ipsum dolor, sit amet consectetur adipisicing elit. Velit odio quis ea quos? Ducimus, et laudantium?',
+      ctaText: 'ODKRYJ WSZYSTKIE STOLIKI',
+      ctaHref: '#stoliki',
+      mainPicture: {
+        src: 'https://picsum.photos/id/1019/1920/1080',
+        alt: 'item photo'
+      },
+      topPicture: {
+        src: 'https://picsum.photos/id/1018/1920/1080',
+        alt: 'item photo'
+      },
+      bottomPicture: {
+        src: 'https://picsum.photos/id/1006/1920/1080',
+        alt: 'item photo'
+      },
+    },
+
+    krzesla: {
+      label: 'KRZESŁA',
+      description: 'Lorem ipsum, dolor sit amet consectetur adipisicing elit. Architecto, fugiat. Facere quisquam velit modi veritatis quas eveniet odit totam enim quam? Ex repellat facere explicabo pariatur aspernatur sunt, ipsum ratione? Lorem ipsum dolor, sit amet consectetur adipisicing elit. Velit odio quis ea quos? Ducimus, et laudantium?',
+      ctaText: 'ODKRYJ WSZYSTKIE KRZESŁA',
+      ctaHref: '#krzesla',
+      mainPicture: {
+        src: 'https://picsum.photos/id/1006/1920/1080',
+        alt: 'item photo'
+      },
+      topPicture: {
+        src: 'https://picsum.photos/id/1018/1920/1080',
+        alt: 'item photo'
+      },
+      bottomPicture: {
+        src: 'https://picsum.photos/id/1019/1920/1080',
+        alt: 'item photo'
+      },
+    },
+  }
+
+  const tabs = Array.from(section.querySelectorAll('.category-tabs .tab'))
+  const descriptionText = section.querySelector('.category-description p')
+  const ctaLink = section.querySelector('.category-description .cta-button-secondary')
+  const mainImage = section.querySelector('.category-main img')
+  const topImage = section.querySelector('.category-picture-top img')
+  const bottomImage = section.querySelector('.category-picture-bottom img')
+
+  function setCategory(key){
+    const data = categories[key]
+    if(!data) return
+
+    tabs.forEach((tab) => {
+      const isActive = tab.dataset.category === key
+      tab.classList.toggle('is-active', isActive)
+      tab.setAttribute('aria-pressed', String(isActive))
+    })
+
+    if(descriptionText){
+      descriptionText.textContent = data.description
+    }
+
+    if(ctaLink){
+      ctaLink.textContent = data.ctaText
+      ctaLink.href = data.ctaHref
+    }
+
+    if(mainImage){
+      mainImage.src = data.mainPicture.src
+      mainImage.alt = data.mainPicture.alt
+    }
+
+    if(topImage){
+      topImage.src = data.topPicture.src
+      topImage.alt = data.topPicture.alt
+    }
+
+    if(bottomImage){
+      bottomImage.src = data.bottomPicture.src
+      bottomImage.alt = data.bottomPicture.alt
+    }
+  }
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      setCategory(tab.dataset.category)
+    })
+  })
+
+  const initalTab = tabs.find((tab) => tab.classList.contains('is-active'))
+  setCategory(initalTab?.dataset.category || 'sofas')
+})

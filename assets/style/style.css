@@ -277,6 +277,7 @@ body{
 
 .values-cta:hover{
     text-decoration: none;
+    color: #865d3c;
 }
 
 
@@ -408,6 +409,7 @@ body{
 
 .cta-button-secondary:hover{
     text-decoration: none;
+    color: #865d3c;
 }
 
 .item-showcase-description .cta-button-secondary{
@@ -529,6 +531,12 @@ body{
 }
 
 .category-tabs .tab:hover{
+    text-decoration: none;
+    color: #865d3c;
+}
+
+.category-tabs .tab.is-active{
+    color: #865d3c;
     text-decoration: none;
 }
 
