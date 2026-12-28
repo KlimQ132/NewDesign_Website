@@ -53,6 +53,7 @@ document.addEventListener('DOMContentLoaded', () => {
 })
 
 
+
 document.addEventListener('DOMContentLoaded', () => {
   const section = document.querySelector('.category-showcase')
   if(!section) return
@@ -224,3 +225,47 @@ document.addEventListener('DOMContentLoaded', () => {
   const initalTab = tabs.find((tab) => tab.classList.contains('is-active'))
   setCategory(initalTab?.dataset.category || 'sofas')
 })
+
+
+
+document.addEventListener('DOMContentLoaded', () => {
+    const slider = document.querySelector('#productSlider');
+    if (!slider) return;
+
+    const track = slider.querySelector('.products-container');
+    const prevBtn = slider.querySelector('.slider-previous');
+    const nextBtn = slider.querySelector('.slider-next');
+    const firstCard = track?.querySelector('.product');
+    if (!track || !prevBtn || !nextBtn || !firstCard) return;
+
+    function getStep(cardsCount = 1) {
+        const gap = parseFloat(getComputedStyle(track).gap) || 18;
+        const cardWidth = firstCard.getBoundingClientRect().width;
+        return (cardWidth + gap) * cardsCount;
+    }
+
+    function updateButtons() {
+        const maxScroll = track.scrollWidth - track.clientWidth - 1;
+        prevBtn.disabled = track.scrollLeft <= 1;
+        nextBtn.disabled = track.scrollLeft >= maxScroll;
+    }
+
+    prevBtn.addEventListener('click', () => {
+        track.scrollBy({ 
+          left: -getStep(), 
+          behavior: 'smooth' 
+        });
+    });
+
+    nextBtn.addEventListener('click', () => {
+        track.scrollBy({ 
+          left: getStep(), 
+          behavior: 'smooth' 
+        });
+    });
+
+    track.addEventListener('scroll', updateButtons, {passive: true});
+    window.addEventListener('resize', updateButtons);
+
+    updateButtons();
+});
