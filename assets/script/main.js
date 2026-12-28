@@ -269,3 +269,53 @@ document.addEventListener('DOMContentLoaded', () => {
 
     updateButtons();
 });
+
+
+
+document.addEventListener('DOMContentLoaded', () => {
+    const section = document.querySelector('#spacesSection');
+    if (!section) return;
+
+    const track = section.querySelector('.spaces-track');
+    const cards = Array.from(section.querySelectorAll('.space-card'));
+    const prevBtn = section.querySelector('.spaces-prev');
+    const nextBtn = section.querySelector('.spaces-next');
+    if (!track || cards.length === 0) return;
+
+    let centerIndex = cards.findIndex((card) => card.classList.contains('is-center'));
+    if (centerIndex === -1) centerIndex = 0;
+
+    function render() {
+        const total = cards.length;
+        const leftIndex = (centerIndex - 1 + total) % total;
+        const rightIndex = (centerIndex + 1) % total;
+
+        cards.forEach((card) => {
+            card.classList.remove('is-visible', 'is-center');
+        });
+
+        const ordered = total >= 3
+            ? [cards[leftIndex], cards[centerIndex], cards[rightIndex]]
+            : cards;
+
+        ordered.forEach((card, idx) => {
+            card.classList.add('is-visible');
+            if (card === cards[centerIndex]) {
+                card.classList.add('is-center');
+            }
+            track.appendChild(card);
+        });
+    }
+
+    prevBtn?.addEventListener('click', () => {
+        centerIndex = (centerIndex - 1 + cards.length) % cards.length;
+        render();
+    });
+
+    nextBtn?.addEventListener('click', () => {
+        centerIndex = (centerIndex + 1) % cards.length;
+        render();
+    });
+
+    render();
+});
