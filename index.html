@@ -8,31 +8,39 @@
 </head>
 <body>
 
-    <nav class="navigation">
+    <nav class="navigation" aria-label="Nawigacja główna">
         <div class="nav-container">
-            <ul class="nav-list">
-                <li><a href="#" class="nav-link">KOLEKCJE</a></li>
+            <a href="#" class="nav-brand" aria-label="MONOLIQ strona główna">MONOLIQ</a>
 
-                <li class="nav-item has-dropdown">
-                    <a href="#" class="nav-link nav-dropdown-toggle" aria-expanded="false">O MARCE</a>
-                    <ul class="nav-dropdown">
-                        <li><a href="#newdesign" class="nav-dropdown-link">newdesign</a></li>
-                        <li><a href="#newdesign" class="nav-dropdown-link">newdesign</a></li>
-                        <li><a href="#newdesign" class="nav-dropdown-link">newdesign</a></li>
-                        <li><a href="#newdesign" class="nav-dropdown-link">newdesign</a></li>
-                    </ul>
-                </li>
+            <button type="button" class="nav-toggle" aria-expanded="false" aria-label="Otwórz menu">
+                <span class="nav-toggle-line" aria-hidden="true"></span>
+                <span class="nav-toggle-line" aria-hidden="true"></span>
+                <span class="nav-toggle-line" aria-hidden="true"></span>
+            </button>
 
-                <li><a href="#" class="nav-link">PROJEKTANCI</a></li>
-            </ul>
+            <div class="nav-menu" id="nav-menu">
+                <ul class="nav-list nav-list-left">
+                    <li><a href="#kolekcje" class="nav-link">KOLEKCJE</a></li>
 
-            <a href="#" class="nav-brand">MONOLIQ</a>
+                    <li class="nav-item has-dropdown">
+                        <a href="#" class="nav-link nav-dropdown-toggle" aria-expanded="false">O MARCE</a>
+                        <ul class="nav-dropdown">
+                            <li><a href="#newdesign" class="nav-dropdown-link">Newdesign</a></li>
+                            <li><a href="#newdesign" class="nav-dropdown-link">Newdesign</a></li>
+                            <li><a href="#newdesign" class="nav-dropdown-link">Newdesign</a></li>
+                            <li><a href="#newdesign" class="nav-dropdown-link">Newdesign</a></li>
+                        </ul>
+                    </li>
 
-            <ul class="nav-list">
-                <li><a href="#" class="nav-link">NEWDESIGN</a></li>
-                <li><a href="#" class="nav-link">SHOWROOMY</a></li>
-                <li><a href="#" class="nav-link">KONTAKT</a></li>
-            </ul>
+                    <li><a href="#projektanci" class="nav-link">PROJEKTANCI</a></li>
+                </ul>
+
+                <ul class="nav-list nav-list-right">
+                    <li><a href="#newdesign" class="nav-link">NEWDESIGN</a></li>
+                    <li><a href="#showroomy" class="nav-link">SHOWROOMY</a></li>
+                    <li><a href="#kontakt" class="nav-link">KONTAKT</a></li>
+                </ul>
+            </div>
         </div>
     </nav>
 
@@ -176,7 +184,7 @@
 
         <section id="productSlider" class="product-slider">
             <div class="product-slider-header">
-                <h3>Products</h3>
+                <h3>PRODUCTS</h3>
                 <div class="slider-controls">
                     <button class="slider-button slider-previous">←</button>
                     <button class="slider-button slider-next">→</button>

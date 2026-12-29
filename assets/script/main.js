@@ -1,4 +1,117 @@
 document.addEventListener('DOMContentLoaded', () => {
+    const nav = document.querySelector('.navigation');
+    const navToggle = document.querySelector('.nav-toggle');
+    const dropdownItems = Array.from(document.querySelectorAll('.has-dropdown'));
+
+    const setDropdownState = (item, isOpen, closedByEscape = false) => {
+        const toggle = item.querySelector('.nav-dropdown-toggle');
+        item.classList.toggle('is-open', isOpen);
+        item.classList.toggle('is-closed-by-esc', !isOpen && closedByEscape);
+        toggle?.setAttribute('aria-expanded', String(isOpen));
+    };
+
+    const closeAllDropdowns = (exceptItem = null) => {
+        dropdownItems.forEach((item) => {
+            if (item !== exceptItem) {
+                setDropdownState(item, false);
+            }
+        });
+    };
+
+    const setMobileMenuState = (isOpen) => {
+        if (!nav || !navToggle) return;
+        nav.classList.toggle('is-menu-open', isOpen);
+        navToggle.setAttribute('aria-expanded', String(isOpen));
+        navToggle.setAttribute('aria-label', isOpen ? 'Zamknij menu' : 'Otwórz menu');
+
+        if (!isOpen) {
+            closeAllDropdowns();
+        }
+    };
+
+    navToggle?.addEventListener('click', () => {
+        const isOpen = nav?.classList.contains('is-menu-open') ?? false;
+        setMobileMenuState(!isOpen);
+    });
+
+    dropdownItems.forEach((item) => {
+        const toggle = item.querySelector('.nav-dropdown-toggle');
+        if (!toggle) return;
+
+        toggle.addEventListener('click', (e) => {
+            e.preventDefault();
+            const willOpen = !item.classList.contains('is-open');
+            closeAllDropdowns(item);
+            setDropdownState(item, willOpen, false);
+        });
+
+        item.addEventListener('focusout', (e) => {
+            const nextFocused = e.relatedTarget;
+            if (!(nextFocused instanceof Node) || !item.contains(nextFocused)) {
+                item.classList.remove('is-closed-by-esc');
+                if (!item.matches(':hover')) {
+                    setDropdownState(item, false, false);
+                }
+            }
+        });
+    });
+
+    nav?.querySelectorAll('.nav-link:not(.nav-dropdown-toggle), .nav-dropdown-link').forEach((link) => {
+        link.addEventListener('click', () => {
+            setMobileMenuState(false);
+        });
+    });
+
+    document.addEventListener('click', (e) => {
+        const target = e.target;
+        if (!(target instanceof Element)) return;
+
+        dropdownItems.forEach((item) => {
+            if (!item.contains(target)) {
+                setDropdownState(item, false, false);
+            }
+        });
+
+        if (nav && !nav.contains(target)) {
+            setMobileMenuState(false);
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+
+        let closedDropdown = false;
+        dropdownItems.forEach((item) => {
+            const toggle = item.querySelector('.nav-dropdown-toggle');
+            const hadFocusInside = item.contains(document.activeElement);
+            const isOpen = item.classList.contains('is-open') || hadFocusInside;
+
+            if (!isOpen) return;
+
+            setDropdownState(item, false, true);
+            closedDropdown = true;
+
+            if (hadFocusInside && toggle instanceof HTMLElement) {
+                toggle.focus();
+            }
+        });
+
+        if (!closedDropdown && nav?.classList.contains('is-menu-open')) {
+            setMobileMenuState(false);
+            navToggle?.focus();
+        }
+    });
+
+    window.matchMedia('(min-width: 1025px)').addEventListener('change', (e) => {
+        if (e.matches) {
+            setMobileMenuState(false);
+        }
+    });
+});
+
+
+
+document.addEventListener('DOMContentLoaded', () => {
   const slides = document.querySelectorAll('.hero-slider .slide')
   const dots = document.querySelectorAll('.hero-slider .dot')
   let currentSlide = 0
