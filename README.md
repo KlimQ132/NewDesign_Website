@@ -1,2 +1,2 @@
-# Portfolio_Lukasz_K
-Strona portfolio dla Łukasza Klimasary
+# NewDesign_Website
+Strona NewDesign
