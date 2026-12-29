@@ -18,7 +18,7 @@
                 <span class="nav-toggle-line" aria-hidden="true"></span>
             </button>
 
-            <div class="nav-menu" id="nav-menu">
+            <div class="nav-menu" id="navMenu">
                 <ul class="nav-list nav-list-left">
                     <li><a href="#kolekcje" class="nav-link">KOLEKCJE</a></li>
 
@@ -46,7 +46,8 @@
 
     <header id="hero">
         <section class="hero-slider">
-            <div class="slide active" style="background-image: url('https://picsum.photos/id/1018/1920/1080');">
+            <div class="slide active">
+                <img src="https://picsum.photos/id/1018/1920/1080" alt="media" class="slide-media" fetchpriority="high"/>
                 <div class="slide-content">
                     <h1>NewDesign 1</h1>
                     <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Blanditiis earum rerum aliquam adipisci ducimus ab consequatur ipsum ullam!</p>
@@ -54,17 +55,19 @@
                 </div>
             </div>
             
-            <div class="slide" style="background-image: url('https://picsum.photos/id/1006/1920/1080');">
+            <div class="slide">
+                <img src="https://picsum.photos/id/1006/1920/1080" alt="media" class="slide-media" loading="lazy"/>
                 <div class="slide-content">
-                    <h1>NewDesign 2</h1>
+                    <h2>NewDesign 2</h2>
                     <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Blanditiis earum rerum aliquam adipisci ducimus ab consequatur ipsum ullam!</p>
                     <a href="#aboutUs" class="cta-button">Learn more</a>
                 </div>
             </div>
 
-            <div class="slide" style="background-image: url('https://picsum.photos/id/1019/1920/1080');">
+            <div class="slide">
+                <img src="https://picsum.photos/id/1019/1920/1080" alt="media" class="slide-media" loading="lazy"/>
                 <div class="slide-content">
-                    <h1>NewDesign 3</h1>
+                    <h2>NewDesign 3</h2>
                     <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Blanditiis earum rerum aliquam adipisci ducimus ab consequatur ipsum ullam!</p>
                     <a href="#aboutUs" class="cta-button">Learn more</a>
                 </div>
@@ -76,30 +79,34 @@
                 <span class="dot" data-index="2"></span>
             </div>
         </section>
-
-        <section id="brandValues" class="brand-values">
-            <p class="values-top">SHORTLY WHO WE ARE</p>
-            <h2 class="values-main">Value + Value + Value</h2>
-            <p class="values-bottom">VALUE <span>·</span> VALUE <span>·</span> VALUE</p>
-
-            <a href="#aboutUs" class="values-cta">ODKRYJ MONOLIQ</a>
-        </section>
     </header>
 
     <main>
+        <section id="brandValues" class="brand-values">
+            <p class="values-top">SHORTLY WHO WE ARE</p>
+            <h2 class="values-main">Value + Value + Value</h2>
+            <p class="values-bottom">VALUE <span aria-hidden="true">·</span> VALUE <span aria-hidden="true">·</span> VALUE</p>
+
+            <a href="#aboutUs" class="values-cta">ODKRYJ MONOLIQ</a>
+        </section>
+
         <section id="itemShowcase1" class="item-showcase" style="background-image: url('https://picsum.photos/id/1006/1920/1080');">
-            <h2>NewDesign Item</h2>
-            <span>AUTHOR: JOHN MONOLIQ</span>
-            <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit.</p>
-            <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Ducimus nostrum iste maxime adipisci in et architecto quas provident sapiente tempora, magnam dicta.</p>
-            <a href="#" class="cta-button">Discover more</a>
+            <div class="showcase-content">
+                <h2>NewDesign Item</h2>
+                <span>AUTHOR: JOHN MONOLIQ</span>
+                <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit.</p>
+                <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Ducimus nostrum iste maxime adipisci in et architecto quas provident sapiente tempora, magnam dicta.</p>
+                <a href="#" class="cta-button">Discover more</a>
+            </div>
         </section>
 
         <section id="itemShowcase2" class="item-showcase-separate">
-            <div class="item-photo" style="background-image: url('https://picsum.photos/id/1018/1920/1080');"></div>
+            <div class="item-photo">
+                <img src="https://picsum.photos/id/1018/1920/1080" alt="media" loading="lazy"/>
+            </div>
 
             <div class="item-showcase-description">
-                <h1>NewDesign <span>Item</span></h1>
+                <h2>NewDesign <span>Item</span></h2>
                 <span class="item-author">AUTHOR: JOHN MONOLIQ</span>
 
                 <div class="showcase-body">
@@ -110,9 +117,13 @@
             </div>
         </section>
 
-        <section id="itemShowcase3" class="item-showcase-separate">
+        <section id="itemShowcase3" class="item-showcase-separate item-showcase-separate-reverse">
+            <div class="item-photo">
+                <img src="https://picsum.photos/id/1019/1920/1080" alt="media" loading="lazy"/>
+            </div>
+
             <div class="item-showcase-description">
-                <h1>NewDesign <span>Item</span></h1>
+                <h2>NewDesign <span>Item</span></h2>
                 <span class="item-author">AUTHOR: JOHN MONOLIQ</span>
 
                 <div class="showcase-body">
@@ -121,12 +132,10 @@
                     <a href="#" class="cta-button-secondary">DISCOVER MORE</a>
                 </div>
             </div>
-
-            <div class="item-photo" style="background-image: url('https://picsum.photos/id/1019/1920/1080');"></div>
         </section>
 
-        <section id="aboutUs" class="about-us" style="background-image: url('https://picsum.photos/id/237/1920/1080?grayscale&blur=4');">
-            <div class="about-us-content">
+        <section id="creators" class="creators" style="background-image: url('https://picsum.photos/id/237/1920/1080?grayscale&blur=4');">
+            <div class="creators-content">
                 <h3>NEWDESIGN</h3>
                 <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Tempore possimus molestias expedita maiores error placeat.</p>
                 
@@ -145,7 +154,7 @@
         <section id="categoryShowcase" class="category-showcase">
             <div class="category-header">
                 <h3>ITEMS MONOLIQ</h3>
-                <div class="category-tabs">
+                <div class="category-tabs" aria-label="Kategorie produktów">
                     <button class="tab is-active" type="button" data-category="sofy">SOFY</button>
                     <button class="tab" data-category="fotele">FOTELE</button>
                     <button class="tab" data-category="lozka">ŁÓŻKA</button>
@@ -176,10 +185,13 @@
         </section>
 
         <section id="technologyShowcase" class="technology-showcase" style="background-image: url('https://picsum.photos/id/1019/1920/1080');">
-            <span>TECHNOLOGY</span>
-            <h2>NewDesign</h2>
-            <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Ducimus nostrum iste maxime adipisci in et architecto quas provident sapiente tempora, magnam dicta. Lorem, ipsum dolor sit amet consectetur adipisicing elit. Sint perferendis cum doloribus, dolorem quidem quod enim natus cumque quia eligendi quasi velit quam? Optio alias odio soluta quas repellat voluptatibus.</p>
-            <a href="#" class="cta-button">Learn more</a>
+            <div class="technology-content">
+                <span>TECHNOLOGY</span>
+                <h2>NewDesign</h2>
+                <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Ducimus nostrum iste maxime adipisci in et architecto quas provident sapiente tempora, magnam dicta. Lorem, ipsum dolor sit amet consectetur adipisicing elit. Sint perferendis cum doloribus, dolorem quidem quod enim natus cumque quia eligendi quasi velit quam? Optio alias odio soluta quas repellat voluptatibus.</p>
+                <a href="#" class="cta-button">Learn more</a>
+            </div>
+            
         </section>
 
         <section id="productSlider" class="product-slider">
@@ -344,9 +356,9 @@
         </section>
     </main>
 
-    <footer id="footer" class="footer">
+    <footer id="footer" class="footer" aria-label="Stopka strony">
         <div class="footer-container">
-            <a href="#" class="footer-brand">MONOLIQ</a>
+            <a href="#hero" class="footer-brand" aria-label="MONOLIQ strona główna">MONOLIQ</a>
 
             <div class="footer-columns">
                 <div class="footer-column">
